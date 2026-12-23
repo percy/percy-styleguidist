@@ -70,7 +70,7 @@
     "@babel/eslint-parser": "^7.28.6",
     "@babel/eslint-plugin": "^7.27.1",
     "@babel/preset-env": "^7.26.0",
-    "@babel/preset-react": "^7.25.9",
+    "@babel/preset-react": "^8.1.5",
     "@percy/cli": "^1.32.7",
     "@percy/cli-command": "^1.32.7",
     "@percy/core": "^1.32.7",
