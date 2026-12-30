@@ -37,6 +37,9 @@ describe('percy styleguidist', () => {
     process.env.PERCY_CLIENT_ERROR_LOGS = 'false';
     await setupTest();
     fs.$bypass?.push?.(p => p.includes?.('fixtures') || p.includes?.('.local-chromium'));
+    // Node >= 22.23.3 loads CJS from `import()` via fs.readFileSync(new URL(...)); the
+    // helper's own node_modules bypass only matches path strings, so match URLs too
+    fs.$bypass?.push?.(p => p instanceof URL && p.pathname.includes('/node_modules/'));
   });
 
   afterEach(() => {
